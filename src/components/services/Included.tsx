@@ -1,3 +1,5 @@
+"use client";
+
 import { Section, SectionHeader, bodyClass } from "@/components/home/section";
 
 const items = [
@@ -39,17 +41,21 @@ export function Included() {
       />
 
       <div
-        data-reveal
         data-reveal-group
+        data-reveal-stagger="0.1"
         className="grid gap-px border-y border-white/12 sm:grid-cols-2 lg:grid-cols-5"
       >
         {items.map((i) => (
           <div
             key={i.n}
-            className="py-8 sm:px-8 sm:first:pl-0 lg:border-l lg:border-white/12 lg:first:border-l-0 lg:first:pl-0"
+            className="group py-8 transition-colors duration-300 hover:bg-white/[0.02] sm:px-8 sm:first:pl-0 lg:border-l lg:border-white/12 lg:first:border-l-0 lg:first:pl-0"
           >
-            <span className="font-serif text-3xl leading-none text-accent">{i.n}</span>
-            <h3 className="mt-6 font-serif text-xl leading-tight">{i.title}</h3>
+            <span className="font-serif text-3xl leading-none text-accent transition-transform duration-300 group-hover:translate-x-1">
+              {i.n}
+            </span>
+            <h3 className="mt-6 font-serif text-xl leading-tight text-white transition-colors duration-300 group-hover:text-accent">
+              {i.title}
+            </h3>
             <p className={`${bodyClass} mt-4 text-white/60`}>{i.body}</p>
           </div>
         ))}

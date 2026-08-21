@@ -49,7 +49,7 @@ export function QuoteRequest() {
   return (
     <Section id="quote">
       <div className="grid gap-10 sm:gap-16 lg:grid-cols-[0.9fr_1.1fr] lg:gap-20">
-        <div data-reveal data-reveal-group className="border-t border-border pt-8">
+        <div data-reveal-group className="border-t border-border pt-8">
           <p className={`${eyebrowClass} mb-6 text-muted-foreground`}>Request a quote</p>
           <h2 className={headingClass}>
             Bulk, bespoke
@@ -65,10 +65,13 @@ export function QuoteRequest() {
             href={whatsappHref}
             target="_blank"
             rel="noopener noreferrer"
-            className="mt-8 inline-flex w-full items-center justify-center gap-3 bg-whatsapp px-6 py-4 text-[10px] tracking-[0.24em] text-white uppercase transition-opacity hover:opacity-90 sm:w-auto sm:px-8 sm:text-[11px] sm:tracking-[0.28em]"
+            className="mt-8 group inline-flex w-full items-center justify-between gap-4 bg-whatsapp px-6 py-4 text-[10px] tracking-[0.24em] text-white uppercase transition-all duration-300 hover:gap-6 hover:opacity-90 sm:w-auto sm:justify-start sm:px-8 sm:text-[11px] sm:tracking-[0.28em]"
           >
-            <WhatsAppIcon className="h-5 w-5" />
-            WhatsApp trade desk
+            <span className="flex items-center gap-3">
+              <WhatsAppIcon className="h-5 w-5" />
+              WhatsApp trade desk
+            </span>
+            <span aria-hidden="true" className="transition-transform duration-300 group-hover:translate-x-1.5">→</span>
           </a>
 
           <dl className="mt-10 space-y-6 text-sm text-muted-foreground">
@@ -85,9 +88,9 @@ export function QuoteRequest() {
           </dl>
         </div>
 
-        <div data-reveal className="border-t border-border pt-8">
+        <div className="border-t border-border pt-8">
           {sent ? (
-            <div className="flex h-full flex-col justify-center py-16">
+            <div data-reveal="fade-up" className="flex h-full flex-col justify-center py-16">
               <span className="h-px w-16 bg-accent" aria-hidden="true" />
               <h3 className="mt-6 font-serif text-3xl">Thank you.</h3>
               <p className="mt-3 max-w-sm text-sm leading-relaxed text-muted-foreground">
@@ -99,51 +102,28 @@ export function QuoteRequest() {
             <form
               onSubmit={handleSubmit}
               noValidate
-              data-reveal
               data-reveal-group
+              data-reveal-stagger="0.06"
               className="grid gap-6 sm:grid-cols-2 sm:gap-8"
             >
-              <div className="sm:col-span-2">
-                <label className={labelClass} htmlFor="w-type">
-                  Enquiry type
-                </label>
-                <select id="w-type" name="type" className={fieldClass}>
-                  {enquiryTypes.map((t) => (
-                    <option key={t} value={t}>
-                      {t}
-                    </option>
-                  ))}
-                </select>
-              </div>
               <div>
-                <label className={labelClass} htmlFor="w-name">
+                <label className={labelClass} htmlFor="name">
                   Full name
                 </label>
-                <input id="w-name" name="name" className={fieldClass} placeholder="Your name" />
+                <input id="name" name="name" className={fieldClass} placeholder="Your name" />
               </div>
               <div>
-                <label className={labelClass} htmlFor="w-company">
-                  Company / studio
-                </label>
-                <input
-                  id="w-company"
-                  name="company"
-                  className={fieldClass}
-                  placeholder="Optional"
-                />
-              </div>
-              <div>
-                <label className={labelClass} htmlFor="w-phone">
+                <label className={labelClass} htmlFor="phone">
                   Phone
                 </label>
-                <input id="w-phone" name="phone" className={fieldClass} placeholder="+91" />
+                <input id="phone" name="phone" className={fieldClass} placeholder="+91" />
               </div>
               <div>
-                <label className={labelClass} htmlFor="w-email">
+                <label className={labelClass} htmlFor="email">
                   Email
                 </label>
                 <input
-                  id="w-email"
+                  id="email"
                   name="email"
                   type="email"
                   className={fieldClass}
@@ -151,32 +131,55 @@ export function QuoteRequest() {
                 />
               </div>
               <div>
-                <label className={labelClass} htmlFor="w-city">
-                  City
-                </label>
-                <input id="w-city" name="city" className={fieldClass} placeholder="Bengaluru" />
-              </div>
-              <div>
-                <label className={labelClass} htmlFor="w-scope">
-                  Quantity or scope
+                <label className={labelClass} htmlFor="company">
+                  Company / firm (optional)
                 </label>
                 <input
-                  id="w-scope"
+                  id="company"
+                  name="company"
+                  className={fieldClass}
+                  placeholder="Studio or brand name"
+                />
+              </div>
+              <div>
+                <label className={labelClass} htmlFor="city">
+                  City
+                </label>
+                <input id="city" name="city" className={fieldClass} placeholder="Bengaluru" />
+              </div>
+              <div>
+                <label className={labelClass} htmlFor="type">
+                  Enquiry type
+                </label>
+                <select id="type" name="type" className={fieldClass}>
+                  {enquiryTypes.map((t) => (
+                    <option key={t} value={t}>
+                      {t}
+                    </option>
+                  ))}
+                </select>
+              </div>
+              <div className="sm:col-span-2">
+                <label className={labelClass} htmlFor="scope">
+                  Scope &amp; volume
+                </label>
+                <input
+                  id="scope"
                   name="scope"
                   className={fieldClass}
-                  placeholder="e.g. 40 workstations, 1 dining table"
+                  placeholder="e.g. 12 retail cash desks, 3BHK joinery package…"
                 />
               </div>
               <div className="sm:col-span-2">
-                <label className={labelClass} htmlFor="w-message">
-                  Details
+                <label className={labelClass} htmlFor="message">
+                  Notes
                 </label>
                 <textarea
-                  id="w-message"
+                  id="message"
                   name="message"
                   rows={3}
                   className={fieldClass}
-                  placeholder="Materials, finishes, drawings available, target delivery date…"
+                  placeholder="Timeline, architectural drawings available, finish preferences…"
                 />
               </div>
 
@@ -189,10 +192,10 @@ export function QuoteRequest() {
               <div className="pb-16 sm:col-span-2 sm:pb-0">
                 <button
                   type="submit"
-                  className="inline-flex w-full items-center justify-between gap-4 bg-accent px-6 py-4 text-[10px] tracking-[0.24em] text-white uppercase transition-opacity hover:opacity-90 sm:w-auto sm:justify-start sm:px-8 sm:text-[11px] sm:tracking-[0.28em]"
+                  className="group inline-flex w-full items-center justify-between gap-4 bg-accent px-6 py-4 text-[10px] tracking-[0.24em] text-white uppercase transition-all duration-300 hover:gap-6 hover:opacity-90 sm:w-auto sm:justify-start sm:px-8 sm:text-[11px] sm:tracking-[0.28em]"
                 >
-                  Request a quote
-                  <span aria-hidden="true">→</span>
+                  <span>Submit trade enquiry</span>
+                  <span aria-hidden="true" className="transition-transform duration-300 group-hover:translate-x-1.5">→</span>
                 </button>
               </div>
             </form>

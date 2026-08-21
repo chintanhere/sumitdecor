@@ -7,7 +7,8 @@ import { ServiceCategories } from "@/components/services/ServiceCategories";
 import { Included } from "@/components/services/Included";
 import { ProcessDetail } from "@/components/services/ProcessDetail";
 import { StyleTeaser } from "@/components/services/StyleTeaser";
-import { Faq, faqs } from "@/components/services/Faq";
+import { Faq } from "@/components/services/Faq";
+import { faqs } from "@/components/services/data";
 import { QuoteCta } from "@/components/services/QuoteCta";
 
 const title = "Services — Sumit Decor | Residential, Commercial & Turnkey Interiors";

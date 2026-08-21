@@ -1,3 +1,5 @@
+"use client";
+
 import { Section, SectionHeader, bodyClass } from "@/components/home/section";
 import { getImageSrc } from "@/lib/utils";
 import residentialImg from "@/assets/project-1.jpg";
@@ -62,27 +64,34 @@ export function ServiceCategories() {
       />
 
       <div className="grid gap-12 md:grid-cols-3 md:gap-8 lg:gap-12">
-        {categories.map((c) => (
-          <article key={c.n} data-reveal className="flex flex-col">
-            <div className="overflow-hidden">
+        {categories.map((c, idx) => (
+          <article
+            key={c.n}
+            data-reveal="fade-up"
+            data-reveal-delay={idx * 0.12}
+            className="group flex flex-col"
+          >
+            <div className="overflow-hidden bg-muted">
               <img
                 src={getImageSrc(c.image)}
                 alt={c.alt}
                 loading="lazy"
                 width={1600}
                 height={1100}
-                className="aspect-[4/3] w-full object-cover transition-transform duration-700 hover:scale-[1.03]"
+                className="aspect-[4/3] w-full object-cover transition-transform duration-700 group-hover:scale-[1.05]"
               />
             </div>
             <p className={`${bodyClass} mt-6 text-[10px] tracking-[0.28em] text-accent uppercase`}>
               {c.audience}
             </p>
-            <h3 className="mt-3 font-serif text-2xl leading-tight sm:text-3xl">{c.title}</h3>
+            <h3 className="mt-3 font-serif text-2xl leading-tight transition-colors duration-300 group-hover:text-accent sm:text-3xl">
+              {c.title}
+            </h3>
             <p className={`${bodyClass} mt-4 text-muted-foreground`}>{c.body}</p>
             <ul className="mt-6 space-y-3 border-t border-border pt-6 text-sm text-muted-foreground">
               {c.scope.map((s) => (
                 <li key={s} className="flex gap-3">
-                  <span className="mt-2 h-px w-4 shrink-0 bg-accent" aria-hidden="true" />
+                  <span className="mt-2 h-px w-4 shrink-0 bg-accent transition-all duration-300 group-hover:w-6" aria-hidden="true" />
                   {s}
                 </li>
               ))}

@@ -1,3 +1,5 @@
+"use client";
+
 import { Section, SectionHeader, bodyClass } from "@/components/home/section";
 
 const milestones = [
@@ -37,17 +39,21 @@ export function Timeline() {
         title="A decade of building the second half of the business."
       />
 
-      <ol data-reveal data-reveal-group className="border-t border-white/12">
+      <ol data-reveal-group data-reveal-stagger="0.1" className="border-t border-white/12">
         {milestones.map((m) => (
           <li
             key={m.year}
-            className="grid gap-3 border-b border-white/12 py-8 md:grid-cols-12 md:gap-10"
+            className="group grid gap-3 border-b border-white/12 py-8 transition-colors duration-300 hover:bg-white/[0.02] md:grid-cols-12 md:gap-10"
           >
-            <span className="font-serif text-2xl leading-none text-accent md:col-span-2">
+            <span className="font-serif text-2xl leading-none text-accent transition-transform duration-300 group-hover:translate-x-1 md:col-span-2">
               {m.year}
             </span>
-            <h3 className="font-serif text-2xl leading-none md:col-span-4">{m.title}</h3>
-            <p className={`${bodyClass} max-w-md text-white/60 md:col-span-6`}>{m.body}</p>
+            <h3 className="font-serif text-2xl leading-none text-white transition-colors duration-300 group-hover:text-accent md:col-span-4">
+              {m.title}
+            </h3>
+            <p className={`${bodyClass} max-w-md text-white/60 md:col-span-6`}>
+              {m.body}
+            </p>
           </li>
         ))}
       </ol>

@@ -1,3 +1,5 @@
+"use client";
+
 import Link from "next/link";
 import { Section, SectionHeader } from "@/components/home/section";
 import { getImageSrc } from "@/lib/utils";
@@ -43,36 +45,40 @@ export function StyleTeaser() {
         intro="A quick read of the directions we work in most — the full projects sit in the portfolio."
       />
 
-      <div data-reveal data-reveal-group className="grid grid-cols-2 gap-4 lg:grid-cols-4 lg:gap-6">
-        {styles.map((s) => (
+      <div className="grid grid-cols-2 gap-4 lg:grid-cols-4 lg:gap-6">
+        {styles.map((s, idx) => (
           <Link
             key={s.label}
             href="/work"
+            data-reveal="clip-up"
+            data-reveal-delay={idx * 0.1}
             className="group block"
           >
-            <div className="overflow-hidden">
+            <div className="overflow-hidden bg-white/5">
               <img
                 src={getImageSrc(s.image)}
                 alt={s.alt}
                 loading="lazy"
                 width={1600}
                 height={1100}
-                className="aspect-[3/4] w-full object-cover transition-transform duration-700 group-hover:scale-[1.04]"
+                className="aspect-[3/4] w-full object-cover transition-transform duration-700 group-hover:scale-[1.06]"
               />
             </div>
-            <h3 className="mt-4 font-serif text-lg sm:text-xl">{s.label}</h3>
+            <h3 className="mt-4 font-serif text-lg text-white transition-colors duration-300 group-hover:text-accent sm:text-xl">
+              {s.label}
+            </h3>
             <p className="mt-1 text-xs text-white/50">{s.note}</p>
           </Link>
         ))}
       </div>
 
-      <div data-reveal className="mt-10">
+      <div data-reveal="fade-up" className="mt-10">
         <Link
           href="/work"
-          className="inline-flex items-center gap-3 text-[10px] tracking-[0.28em] text-white uppercase sm:text-[11px]"
+          className="group inline-flex items-center gap-3 text-[10px] tracking-[0.28em] text-white uppercase sm:text-[11px]"
         >
-          View the portfolio
-          <span className="h-px w-8 bg-accent" aria-hidden="true" />
+          <span>View the portfolio</span>
+          <span className="h-px w-8 bg-accent transition-all duration-300 group-hover:w-12" aria-hidden="true" />
         </Link>
       </div>
     </Section>

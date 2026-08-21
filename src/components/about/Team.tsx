@@ -1,3 +1,5 @@
+"use client";
+
 import { getImageSrc } from "@/lib/utils";
 import projectImg from "@/assets/project-3.jpg";
 import { Section, SectionHeader, bodyClass } from "@/components/home/section";
@@ -35,27 +37,35 @@ export function Team() {
       />
 
       <div className="grid gap-10 lg:grid-cols-[1.1fr_0.9fr] lg:gap-20">
-        <div data-reveal data-reveal-group className="divide-y divide-border border-y border-border">
+        <div data-reveal-group data-reveal-stagger="0.1" className="divide-y divide-border border-y border-border">
           {disciplines.map((d) => (
-            <div key={d.role} className="flex gap-6 py-7 sm:gap-10">
-              <span className="font-serif text-2xl leading-none text-accent">{d.count}</span>
+            <div key={d.role} className="group flex gap-6 py-7 transition-colors duration-300 hover:bg-muted/40 sm:gap-10">
+              <span className="font-serif text-2xl leading-none text-accent transition-transform duration-300 group-hover:translate-x-1">
+                {d.count}
+              </span>
               <div>
-                <h3 className="font-serif text-2xl leading-none text-foreground">{d.role}</h3>
-                <p className={`${bodyClass} mt-3 max-w-md text-muted-foreground`}>{d.body}</p>
+                <h3 className="font-serif text-2xl leading-none text-foreground transition-colors duration-300 group-hover:text-accent">
+                  {d.role}
+                </h3>
+                <p className={`${bodyClass} mt-3 max-w-md text-muted-foreground`}>
+                  {d.body}
+                </p>
               </div>
             </div>
           ))}
         </div>
 
-        <div data-reveal className="lg:sticky lg:top-24 lg:self-start">
-          <img
-            src={getImageSrc(projectImg)}
-            alt="A Sumit Decor project team reviewing finishes on site"
-            loading="lazy"
-            width={1600}
-            height={1100}
-            className="w-full object-cover"
-          />
+        <div className="lg:sticky lg:top-24 lg:self-start">
+          <div data-reveal="clip-up" className="overflow-hidden bg-muted">
+            <img
+              src={getImageSrc(projectImg)}
+              alt="A Sumit Decor project team reviewing finishes on site"
+              loading="lazy"
+              width={1600}
+              height={1100}
+              className="w-full object-cover transition-transform duration-1000 hover:scale-105"
+            />
+          </div>
         </div>
       </div>
     </Section>

@@ -1,3 +1,5 @@
+"use client";
+
 import { getImageSrc } from "@/lib/utils";
 import workshopImg from "@/assets/workshop.jpg";
 import { Section, bodyClass, eyebrowClass, headingClass } from "@/components/home/section";
@@ -6,22 +8,24 @@ export function Story() {
   return (
     <Section id="story">
       <div className="grid gap-10 border-t border-border pt-8 sm:gap-14 lg:grid-cols-[0.9fr_1.1fr] lg:gap-20">
-        <div data-reveal className="lg:sticky lg:top-24 lg:self-start">
-          <img
-            src={getImageSrc(workshopImg)}
-            alt="Sumit Decor craftsmen assembling joinery in the in-house manufacturing unit"
-            loading="lazy"
-            width={1600}
-            height={1100}
-            className="w-full object-cover"
-          />
-          <p className={`${bodyClass} mt-5 text-muted-foreground`}>
+        <div className="lg:sticky lg:top-24 lg:self-start">
+          <div data-reveal="clip-up" className="overflow-hidden bg-muted">
+            <img
+              src={getImageSrc(workshopImg)}
+              alt="Sumit Decor craftsmen assembling joinery in the in-house manufacturing unit"
+              loading="lazy"
+              width={1600}
+              height={1100}
+              className="w-full object-cover transition-transform duration-1000 hover:scale-105"
+            />
+          </div>
+          <p data-reveal="fade-up" className={`${bodyClass} mt-5 text-muted-foreground`}>
             The Horamavu manufacturing unit — where most of what we specify is actually
             made.
           </p>
         </div>
 
-        <div data-reveal data-reveal-group>
+        <div data-reveal-group data-reveal-stagger="0.1">
           <p className={`${eyebrowClass} mb-6 text-muted-foreground`}>Our story</p>
           <h2 className={headingClass}>
             We started because

@@ -1,3 +1,5 @@
+"use client";
+
 import { WhatsAppIcon } from "@/components/home/WhatsAppIcon";
 import { Section, headingClass, bodyClass } from "@/components/home/section";
 
@@ -8,8 +10,12 @@ export function FinalCta() {
   return (
     <Section id="cta" tone="dark" className="!py-12 sm:!py-16 md:!py-20">
       <div
-        data-reveal
-        className="flex flex-col items-start justify-between gap-8 border-t border-white/15 pt-8 sm:gap-10 sm:pt-10 md:flex-row md:items-end"
+        data-reveal="line"
+        className="h-px w-full bg-white/15"
+      />
+      <div
+        data-reveal="fade-up"
+        className="flex flex-col items-start justify-between gap-8 pt-8 sm:gap-10 sm:pt-10 md:flex-row md:items-end"
       >
         <div className="max-w-2xl">
           <h2 className={headingClass}>Ready to transform your space?</h2>
@@ -28,7 +34,7 @@ export function FinalCta() {
             <WhatsAppIcon className="h-5 w-5" />
             Start on WhatsApp
           </span>
-          <span aria-hidden="true" className="transition-transform group-hover:translate-x-1">
+          <span aria-hidden="true" className="transition-transform duration-300 group-hover:translate-x-1.5">
             →
           </span>
         </a>

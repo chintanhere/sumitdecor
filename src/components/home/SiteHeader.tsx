@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
 
 const links = [
@@ -12,6 +12,7 @@ const links = [
 
 export function SiteHeader() {
   const [open, setOpen] = useState(false);
+  const headerRef = useRef<HTMLElement | null>(null);
 
   useEffect(() => {
     document.body.style.overflow = open ? "hidden" : "";
@@ -20,10 +21,57 @@ export function SiteHeader() {
     };
   }, [open]);
 
+  useEffect(() => {
+    const el = headerRef.current;
+    if (!el) return;
+    if (
+      typeof window !== "undefined" &&
+      window.matchMedia("(prefers-reduced-motion: reduce)").matches
+    )
+      return;
+
+    let ctx: { revert: () => void } | undefined;
+    let cancelled = false;
+
+    (async () => {
+      const [{ default: gsap }] = await Promise.all([import("gsap")]);
+      if (cancelled) return;
+
+      ctx = gsap.context(() => {
+        gsap.from("[data-header-logo]", {
+          opacity: 0,
+          y: -16,
+          duration: 0.8,
+          ease: "power3.out",
+          delay: 0.1,
+        });
+
+        gsap.from("[data-header-nav] > *", {
+          opacity: 0,
+          y: -14,
+          duration: 0.7,
+          stagger: 0.08,
+          ease: "power3.out",
+          delay: 0.25,
+        });
+      }, el);
+    })();
+
+    return () => {
+      cancelled = true;
+      ctx?.revert();
+    };
+  }, []);
+
   return (
-    <header className="absolute inset-x-0 top-0 z-30">
+    <header ref={headerRef} className="absolute inset-x-0 top-0 z-30">
       <div className="relative z-50 mx-auto grid max-w-[1400px] grid-cols-[minmax(0,1fr)_auto] items-center gap-4 px-6 py-6 md:flex md:justify-between md:px-12 md:py-7">
-        <Link href="/" className="flex min-w-0 items-center gap-3" onClick={() => setOpen(false)}>
+        <Link
+          href="/"
+          data-header-logo
+          className="flex min-w-0 items-center gap-3 transition-opacity hover:opacity-90"
+          onClick={() => setOpen(false)}
+        >
           <img
             src="/favicon.png"
             alt="Sumit Decor logo"
@@ -39,7 +87,7 @@ export function SiteHeader() {
           </span>
         </Link>
 
-        <nav className="hidden items-center gap-10 md:flex">
+        <nav data-header-nav className="hidden items-center gap-10 md:flex">
           {links.map((l) =>
             l.route ? (
               <Link
@@ -61,10 +109,10 @@ export function SiteHeader() {
           )}
           <Link
             href="/#consult"
-            className="inline-flex items-center gap-3 bg-accent px-5 py-3 text-[11px] tracking-[0.28em] text-white uppercase transition-opacity hover:opacity-90"
+            className="group inline-flex items-center gap-3 bg-accent px-5 py-3 text-[11px] tracking-[0.28em] text-white uppercase transition-all duration-300 hover:gap-5 hover:opacity-90"
           >
-            Book a consultation
-            <span aria-hidden="true">→</span>
+            <span>Book a consultation</span>
+            <span aria-hidden="true" className="transition-transform duration-300 group-hover:translate-x-1.5">→</span>
           </Link>
         </nav>
 
@@ -131,10 +179,10 @@ export function SiteHeader() {
             <Link
               href="/#consult"
               onClick={() => setOpen(false)}
-              className="inline-flex items-center justify-between bg-accent px-6 py-4 text-[11px] tracking-[0.28em] text-white uppercase"
+              className="group inline-flex items-center justify-between gap-4 bg-accent px-6 py-4 text-[11px] tracking-[0.28em] text-white uppercase transition-all duration-300 hover:gap-6 hover:opacity-90"
             >
-              Book a consultation
-              <span aria-hidden="true">→</span>
+              <span>Book a consultation</span>
+              <span aria-hidden="true" className="transition-transform duration-300 group-hover:translate-x-1.5">→</span>
             </Link>
             <p className="text-[11px] leading-relaxed tracking-[0.24em] text-white/40 uppercase">
               Interior design &amp; in-house manufacturing

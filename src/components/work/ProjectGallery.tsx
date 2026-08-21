@@ -18,8 +18,9 @@ function Card({
     <button
       type="button"
       onClick={onOpen}
-      style={{ animationDelay: `${index * 70}ms` }}
-      className="group animate-in fade-in slide-in-from-bottom-4 flex flex-col text-left duration-700 fill-mode-both"
+      data-reveal="fade-up"
+      data-reveal-delay={(index % 3) * 0.1}
+      className="group flex flex-col text-left cursor-pointer"
     >
       <div className="overflow-hidden bg-muted">
         <img
@@ -28,11 +29,13 @@ function Card({
           width={project.w}
           height={project.h}
           loading="lazy"
-          className="aspect-[4/3] w-full object-cover transition-transform duration-[1200ms] ease-out group-hover:scale-[1.04]"
+          className="aspect-[4/3] w-full object-cover transition-transform duration-[1200ms] ease-out group-hover:scale-[1.05]"
         />
       </div>
       <div className="mt-5 flex items-baseline justify-between gap-4">
-        <h3 className="font-serif text-xl sm:text-2xl">{project.name}</h3>
+        <h3 className="font-serif text-xl transition-colors duration-300 group-hover:text-accent sm:text-2xl">
+          {project.name}
+        </h3>
         <span className="text-[10px] tracking-[0.24em] text-muted-foreground uppercase">
           {project.type}
         </span>
@@ -63,7 +66,7 @@ function Detail({ project, onClose }: { project: Project; onClose: () => void })
       role="dialog"
       aria-modal="true"
       aria-label={project.name}
-      className="animate-in fade-in fixed inset-0 z-50 overflow-y-auto bg-ink/95 duration-300"
+      className="fixed inset-0 z-50 overflow-y-auto bg-ink/95 backdrop-blur-sm transition-all duration-300"
       onClick={onClose}
     >
       <div
@@ -77,13 +80,15 @@ function Detail({ project, onClose }: { project: Project; onClose: () => void })
         >
           Close ✕
         </button>
-        <img
-          src={getImageSrc(project.img)}
-          alt={project.name}
-          width={project.w}
-          height={project.h}
-          className="max-h-[60vh] w-full object-cover"
-        />
+        <div className="overflow-hidden bg-black/40">
+          <img
+            src={getImageSrc(project.img)}
+            alt={project.name}
+            width={project.w}
+            height={project.h}
+            className="max-h-[60vh] w-full object-cover"
+          />
+        </div>
         <div className="mt-8 grid gap-6 border-t border-white/15 pt-8 text-white md:grid-cols-12 md:gap-12">
           <div className="md:col-span-5">
             <h3 className="font-serif text-3xl sm:text-4xl">{project.name}</h3>

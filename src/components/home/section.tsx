@@ -49,30 +49,42 @@ export function SectionHeader({
 }) {
   const dark = tone === "dark";
   return (
-    <div
-      className={`mb-8 grid gap-5 border-t pt-6 sm:mb-10 sm:gap-8 sm:pt-8 md:mb-14 md:grid-cols-12 md:gap-12 ${
-        dark ? "border-white/15" : "border-border"
-      }`}
-    >
-      <p
-        data-reveal
-        className={`${eyebrowClass} md:col-span-2 ${
-          dark ? "text-white/50" : "text-muted-foreground"
+    <div className="mb-8 sm:mb-10 md:mb-14">
+      <div
+        data-reveal="line"
+        className={`h-px w-full ${
+          dark ? "bg-white/15" : "bg-border"
         }`}
-      >
-        {eyebrow}
-      </p>
-      <h2 data-reveal className={`${headingClass} md:col-span-6`}>{title}</h2>
-      {intro ? (
+      />
+      <div className="grid gap-5 pt-6 sm:gap-8 sm:pt-8 md:grid-cols-12 md:gap-12">
         <p
-          data-reveal
-          className={`${bodyClass} max-w-sm md:col-span-4 md:self-end ${
-            dark ? "text-white/60" : "text-muted-foreground"
+          data-reveal="fade-up"
+          data-reveal-delay="0.05"
+          className={`${eyebrowClass} md:col-span-2 ${
+            dark ? "text-white/50" : "text-muted-foreground"
           }`}
         >
-          {intro}
+          {eyebrow}
         </p>
-      ) : null}
+        <h2
+          data-reveal="fade-up"
+          data-reveal-delay="0.1"
+          className={`${headingClass} md:col-span-6`}
+        >
+          {title}
+        </h2>
+        {intro ? (
+          <p
+            data-reveal="fade-up"
+            data-reveal-delay="0.15"
+            className={`${bodyClass} max-w-sm md:col-span-4 md:self-end ${
+              dark ? "text-white/60" : "text-muted-foreground"
+            }`}
+          >
+            {intro}
+          </p>
+        ) : null}
+      </div>
     </div>
   );
 }

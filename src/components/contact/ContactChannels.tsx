@@ -1,3 +1,5 @@
+"use client";
+
 import { Section, bodyClass, eyebrowClass } from "@/components/home/section";
 import {
   addressLines,
@@ -42,18 +44,25 @@ const channels = [
 export function ContactChannels() {
   return (
     <Section id="channels">
-      <div className="grid gap-px border-t border-border bg-border sm:grid-cols-2 lg:grid-cols-4">
+      <div
+        data-reveal-group
+        data-reveal-stagger="0.08"
+        className="grid gap-px border-t border-border bg-border sm:grid-cols-2 lg:grid-cols-4"
+      >
         {channels.map((c) => (
           <a
             key={c.eyebrow}
-            data-reveal
             href={c.href}
             {...(c.external ? { target: "_blank", rel: "noopener noreferrer" } : {})}
-            className="group flex min-h-[180px] flex-col justify-between bg-background p-6 transition-colors hover:bg-muted/40 sm:p-8"
+            className="group flex min-h-[180px] flex-col justify-between bg-background p-6 transition-colors duration-300 hover:bg-muted/40 sm:p-8"
           >
-            <p className={`${eyebrowClass} text-muted-foreground`}>{c.eyebrow}</p>
+            <p className={`${eyebrowClass} text-muted-foreground transition-colors group-hover:text-accent`}>
+              {c.eyebrow}
+            </p>
             <div className="mt-8">
-              <p className="font-serif text-xl leading-snug text-foreground">{c.value}</p>
+              <p className="font-serif text-xl leading-snug text-foreground transition-colors group-hover:text-accent">
+                {c.value}
+              </p>
               <p className={`${bodyClass} mt-2 text-muted-foreground`}>{c.note}</p>
               <span
                 aria-hidden="true"

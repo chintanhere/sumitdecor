@@ -141,10 +141,12 @@ export function Hero() {
           </p>
           <a
             href="#consult"
-            className="inline-flex w-full items-center justify-between gap-4 bg-accent px-6 py-4 text-[10px] tracking-[0.24em] text-white uppercase transition-opacity hover:opacity-90 sm:w-fit sm:justify-start sm:px-8 sm:text-[11px] sm:tracking-[0.28em]"
+            className="group inline-flex w-full items-center justify-between gap-4 bg-accent px-6 py-4 text-[10px] tracking-[0.24em] text-white uppercase transition-all duration-300 hover:gap-6 hover:opacity-90 sm:w-fit sm:justify-start sm:px-8 sm:text-[11px] sm:tracking-[0.28em]"
           >
-            Request a consultation
-            <span aria-hidden="true">→</span>
+            <span>Request a consultation</span>
+            <span aria-hidden="true" className="transition-transform duration-300 group-hover:translate-x-1.5">
+              →
+            </span>
           </a>
         </div>
       </div>

@@ -2,7 +2,6 @@
 
 import Link from "next/link";
 import { Section, SectionHeader } from "@/components/home/section";
-import { useInView } from "@/hooks/use-in-view";
 import { getImageSrc } from "@/lib/utils";
 import p1 from "@/assets/project-1.jpg";
 import p2 from "@/assets/project-2.jpg";
@@ -53,15 +52,11 @@ function ProjectCard({
   index: number;
   layout: string;
 }) {
-  const { ref, inView } = useInView<HTMLElement>({ threshold: 0.12 });
-
   return (
     <article
-      ref={ref}
-      className={`group flex flex-col ${layout} ${
-        inView ? "opacity-100 translate-y-0" : "opacity-0 translate-y-8"
-      } transition-all duration-1000 ease-out`}
-      style={{ transitionDelay: `${index * 120}ms` }}
+      data-reveal="fade-up"
+      data-reveal-delay={(index % 2) * 0.12}
+      className={`group flex flex-col ${layout}`}
     >
       <div className="relative flex-1 overflow-hidden bg-muted">
         <img
@@ -70,7 +65,7 @@ function ProjectCard({
           loading="lazy"
           width={project.w}
           height={project.h}
-          className="aspect-[16/11] h-full w-full object-cover transition-transform duration-[1100ms] ease-[cubic-bezier(0.22,0.05,0.01,0.99)] group-hover:scale-[1.05]"
+          className="aspect-[16/11] h-full w-full object-cover transition-transform duration-[1100ms] ease-[cubic-bezier(0.22,0.05,0.01,0.99)] group-hover:scale-[1.06]"
         />
         <div className="absolute inset-0 bg-ink/0 transition-colors duration-700 ease-out group-hover:bg-ink/10" />
         <span className="absolute top-0 left-0 bg-background px-4 py-2 font-serif text-sm text-foreground transition-transform duration-500 ease-out group-hover:translate-x-1">
@@ -99,30 +94,19 @@ function ProjectCard({
 }
 
 export function Portfolio() {
-  const { ref: headerRef, inView: headerInView } = useInView<HTMLDivElement>({
-    threshold: 0.2,
-  });
-
   return (
     <Section id="work">
-      <div
-        ref={headerRef}
-        className={`${
-          headerInView ? "opacity-100 translate-y-0" : "opacity-0 translate-y-6"
-        } transition-all duration-1000 ease-out`}
-      >
-        <SectionHeader
-          eyebrow="Selected Work"
-          title={
-            <>
-              Projects delivered
-              <br />
-              end to end.
-            </>
-          }
-          intro="Every project below was designed, manufactured and installed in-house — no subcontracted guesswork."
-        />
-      </div>
+      <SectionHeader
+        eyebrow="Selected Work"
+        title={
+          <>
+            Projects delivered
+            <br />
+            end to end.
+          </>
+        }
+        intro="Every project below was designed, manufactured and installed in-house — no subcontracted guesswork."
+      />
 
       <div className="grid gap-x-8 gap-y-12 md:grid-cols-12 md:gap-y-16">
         {projects.map((p, i) => {
@@ -136,13 +120,13 @@ export function Portfolio() {
         })}
       </div>
 
-      <div className="mt-12 md:mt-16">
+      <div data-reveal="fade-up" className="mt-12 md:mt-16">
         <Link
           href="/work"
-          className="inline-flex items-center gap-3 text-[10px] tracking-[0.28em] text-foreground uppercase sm:text-[11px]"
+          className="group inline-flex items-center gap-3 text-[10px] tracking-[0.28em] text-foreground uppercase sm:text-[11px]"
         >
-          View all projects &amp; manufacturing
-          <span className="h-px w-8 bg-accent" aria-hidden="true" />
+          <span>View all projects &amp; manufacturing</span>
+          <span className="h-px w-8 bg-accent transition-all duration-300 group-hover:w-12" aria-hidden="true" />
         </Link>
       </div>
     </Section>

@@ -1,3 +1,5 @@
+"use client";
+
 import { Section, SectionHeader, bodyClass } from "@/components/home/section";
 import { getImageSrc } from "@/lib/utils";
 import material from "@/assets/process-material.jpg";
@@ -65,10 +67,11 @@ export function ProcessShots() {
       />
 
       <div className="-mx-5 flex snap-x snap-mandatory gap-5 overflow-x-auto px-5 pb-4 sm:-mx-6 sm:px-6 md:mx-0 md:grid md:grid-cols-5 md:gap-6 md:overflow-visible md:px-0 md:pb-0">
-        {steps.map((s) => (
+        {steps.map((s, idx) => (
           <figure
             key={s.n}
-            data-reveal
+            data-reveal="clip-up"
+            data-reveal-delay={idx * 0.09}
             className="group w-[78vw] shrink-0 snap-start sm:w-[52vw] md:w-auto"
           >
             <div className="overflow-hidden bg-muted">
@@ -78,12 +81,14 @@ export function ProcessShots() {
                 width={s.w}
                 height={s.h}
                 loading="lazy"
-                className="aspect-[3/4] w-full object-cover transition-transform duration-[1200ms] ease-out group-hover:scale-[1.04]"
+                className="aspect-[3/4] w-full object-cover transition-transform duration-[1200ms] ease-out group-hover:scale-[1.06]"
               />
             </div>
             <figcaption className="mt-4 border-t border-border pt-4">
               <span className="text-[10px] tracking-[0.28em] text-accent uppercase">{s.n}</span>
-              <h3 className="mt-2 font-serif text-xl">{s.title}</h3>
+              <h3 className="mt-2 font-serif text-xl text-foreground transition-colors duration-300 group-hover:text-accent">
+                {s.title}
+              </h3>
               <p className={`${bodyClass} mt-2 text-muted-foreground`}>{s.copy}</p>
             </figcaption>
           </figure>

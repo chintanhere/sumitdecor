@@ -1,12 +1,21 @@
+"use client";
+
 import Link from "next/link";
 import { socials } from "@/components/contact/data";
+import { useGsapReveal } from "@/hooks/use-gsap-reveal";
 
 export function SiteFooter() {
+  const footerRef = useGsapReveal<HTMLElement>();
+
   return (
-    <footer className="bg-background pt-10 pb-24 sm:pt-12 sm:pb-12">
+    <footer ref={footerRef} className="bg-background pt-10 pb-24 sm:pt-12 sm:pb-12">
       <div className="mx-auto max-w-[1400px] px-5 sm:px-6 md:px-12">
-        <div className="flex flex-col gap-10 border-t border-border pt-10 md:flex-row md:justify-between">
-          <div>
+        <div
+          data-reveal="line"
+          className="h-px w-full bg-border"
+        />
+        <div className="flex flex-col gap-10 pt-10 md:flex-row md:justify-between">
+          <div data-reveal="fade-up">
             <div className="flex items-center gap-3">
               <img src="/favicon.png" alt="Sumit Decor logo" className="h-9 w-auto" />
               <span className="flex items-baseline gap-2">
@@ -24,7 +33,11 @@ export function SiteFooter() {
             </p>
           </div>
 
-          <div className="grid grid-cols-1 gap-8 text-sm text-muted-foreground sm:grid-cols-2 sm:gap-12 lg:grid-cols-4">
+          <div
+            data-reveal="fade-up"
+            data-reveal-group
+            className="grid grid-cols-1 gap-8 text-sm text-muted-foreground sm:grid-cols-2 sm:gap-12 lg:grid-cols-4"
+          >
             <div className="space-y-3">
               <p className="text-[10px] tracking-[0.28em] text-foreground uppercase">
                 Studio
@@ -90,7 +103,10 @@ export function SiteFooter() {
           </div>
         </div>
 
-        <p className="mt-12 text-[11px] tracking-[0.2em] text-muted-foreground uppercase">
+        <p
+          data-reveal="fade"
+          className="mt-12 text-[11px] tracking-[0.2em] text-muted-foreground uppercase"
+        >
           © {new Date().getFullYear()} Sumit Decor
         </p>
       </div>
