@@ -6,9 +6,8 @@ import { AboutHero } from "@/components/about/AboutHero";
 import { Story } from "@/components/about/Story";
 import { Values } from "@/components/about/Values";
 import { Team } from "@/components/about/Team";
-import { Timeline } from "@/components/about/Timeline";
+import { Leadership } from "@/components/about/Leadership";
 import { WorkshopBand } from "@/components/about/WorkshopBand";
-import { AboutCta } from "@/components/about/AboutCta";
 
 export const metadata: Metadata = {
   title: "About — Sumit Decor | Interior Design & In-house Manufacturing",
@@ -37,10 +36,9 @@ export default function AboutPage() {
         <AboutHero />
         <Story />
         <Values />
+        <Leadership />
         <Team />
-        <Timeline />
         <WorkshopBand />
-        <AboutCta />
       </main>
       <SiteFooter />
       <FloatingWhatsApp />

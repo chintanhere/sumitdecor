@@ -38,7 +38,7 @@ export function SocialProof() {
             homes and brands.
           </>
         }
-        intro="Eighteen years of delivery for private clients, developers and national retail teams."
+        intro="Over twenty years of delivery for private clients, developers and national retail teams."
       />
 
       <div

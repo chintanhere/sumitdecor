@@ -5,7 +5,7 @@ import { useGsapReveal } from "@/hooks/use-gsap-reveal";
 const stats = [
   { target: 480, suffix: "+", label: "Projects delivered", decimals: 0 },
   { target: 1.9, suffix: "M", label: "Sq. ft. executed", decimals: 1 },
-  { target: 18, suffix: " Yrs", label: "Years in practice", decimals: 0 },
+  { target: 20, suffix: "+ Yrs", label: "Years in practice", decimals: 0 },
   { target: 96, suffix: "%", label: "On-time handover", decimals: 0 },
 ];
 

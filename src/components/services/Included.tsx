@@ -37,7 +37,6 @@ export function Included() {
         tone="dark"
         eyebrow="Always included"
         title="Every engagement covers all five."
-        intro="No à-la-carte surprises. Whatever the scale, the scope of care stays the same."
       />
 
       <div

@@ -48,7 +48,7 @@ const serviceJsonLd = {
       addressCountry: "IN",
     },
   },
-  areaServed: "Bengaluru, Karnataka",
+  areaServed: "India",
   hasOfferCatalog: {
     "@type": "OfferCatalog",
     name: "Interior services",

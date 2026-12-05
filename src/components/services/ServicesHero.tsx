@@ -53,7 +53,7 @@ export function ServicesHero() {
           data-reveal-delay="0.3"
           className="mt-6 max-w-lg text-[13px] leading-relaxed text-white/70 sm:mt-8 sm:text-sm"
         >
-          Homes, retail and workplaces across Bengaluru — from a single wardrobe run to a
+          Homes, retail and workplaces across India — from a single wardrobe run to a
           full turnkey fit-out, held under one contract and one schedule.
         </p>
 

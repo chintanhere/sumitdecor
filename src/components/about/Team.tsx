@@ -16,7 +16,7 @@ const disciplines = [
     body: "Photoreal walkthroughs before a single panel is cut, so approvals happen on screen and not on site.",
   },
   {
-    count: "24",
+    count: "20+",
     role: "Craftsmen & finishers",
     body: "Carpenters, polishers and machine operators on our own floor, most with us for more than five years.",
   },
@@ -33,7 +33,7 @@ export function Team() {
       <SectionHeader
         eyebrow="The team"
         title="Designers, craftsmen and one manager who owns the date."
-        intro="Roughly forty people across the studio and the manufacturing unit — all in-house, no subcontracted crews."
+        intro="Designers, visualisers, craftsmen and project managers across the studio and the manufacturing unit — all in-house, no subcontracted crews."
       />
 
       <div className="grid gap-10 lg:grid-cols-[1.1fr_0.9fr] lg:gap-20">

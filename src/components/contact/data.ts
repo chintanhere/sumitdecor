@@ -22,8 +22,7 @@ export const mapEmbedSrc = `https://www.google.com/maps?q=${encodeURIComponent(
 )}&output=embed`;
 
 export const hours = [
-  { day: "Monday — Friday", time: "10:00 — 19:00" },
-  { day: "Saturday", time: "10:00 — 17:00" },
+  { day: "Monday — Saturday", time: "10 am — 6 pm" },
   { day: "Sunday", time: "By appointment" },
 ];
 

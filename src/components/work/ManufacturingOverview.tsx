@@ -54,7 +54,7 @@ export function ManufacturingOverview() {
             the part that matters.
           </>
         }
-        intro="An 18,000 sq. ft. facility in Bengaluru with machine-led accuracy and hand-led finishing — the reason our timelines and our finishes hold."
+        intro="A 10,000 sq. ft. facility in Bengaluru with machine-led accuracy and hand-led finishing — the reason our timelines and our finishes hold."
       />
 
       <div className="grid gap-10 md:grid-cols-3 md:gap-12">

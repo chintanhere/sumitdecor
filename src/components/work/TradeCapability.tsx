@@ -2,11 +2,11 @@
 
 import { Section, SectionHeader, bodyClass } from "@/components/home/section";
 
-const stats = [
-  { target: 18000, suffix: " sq. ft.", label: "Facility floor", decimals: 0 },
+const stats: { target?: number; text?: string; suffix?: string; label: string; decimals?: number }[] = [
+  { target: 10000, suffix: " sq. ft.", label: "Facility floor", decimals: 0 },
   { target: 600, suffix: "+", label: "Modules / month", decimals: 0 },
-  { target: 40, suffix: "", label: "Craftsmen on floor", decimals: 0 },
-  { target: 6, suffix: "", label: "Cities served", decimals: 0 },
+  { target: 20, suffix: "+", label: "Craftsmen on floor", decimals: 0 },
+  { text: "Pan India", label: "Cities served" },
 ];
 
 const points = [
@@ -53,15 +53,19 @@ export function TradeCapability() {
               data-reveal-delay={idx * 0.1}
               className="border-t border-white/15 pt-4"
             >
-              <dt
-                data-reveal="counter"
-                data-counter-target={s.target}
-                data-counter-suffix={s.suffix}
-                data-counter-decimals={s.decimals}
-                className="font-serif text-3xl sm:text-4xl"
-              >
-                0{s.suffix}
-              </dt>
+              {s.text ? (
+                <dt className="font-serif text-3xl sm:text-4xl">{s.text}</dt>
+              ) : (
+                <dt
+                  data-reveal="counter"
+                  data-counter-target={s.target}
+                  data-counter-suffix={s.suffix}
+                  data-counter-decimals={s.decimals}
+                  className="font-serif text-3xl sm:text-4xl"
+                >
+                  0{s.suffix}
+                </dt>
+              )}
               <dd className="mt-2 text-[10px] tracking-[0.24em] text-white/45 uppercase">
                 {s.label}
               </dd>

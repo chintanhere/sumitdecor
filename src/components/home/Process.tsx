@@ -83,7 +83,7 @@ export function Process() {
             />
           </div>
           <p data-reveal="fade-up" className={`${bodyClass} mt-6 text-white/60`}>
-            A 22,000 sq. ft. manufacturing facility lets us hold tolerances, timelines
+            A 10,000 sq. ft. manufacturing facility lets us hold tolerances, timelines
             and cost in one place — the reason our sites finish on the date we promise.
           </p>
         </div>

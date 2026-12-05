@@ -21,6 +21,6 @@ export const faqs = [
   },
   {
     q: "Do you work outside Bengaluru?",
-    a: "Our studio and manufacturing unit are in Horamavu, Bengaluru. We deliver across Karnataka, and take outstation commercial fit-outs where the scope justifies a resident site team.",
+    a: "Yes. Our studio and manufacturing unit are in Horamavu, Bengaluru, and we take on residential and commercial projects pan India — units are manufactured here and installed on site by our own crew.",
   },
 ];

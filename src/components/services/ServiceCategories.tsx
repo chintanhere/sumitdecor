@@ -16,7 +16,8 @@ const categories = [
     body: "Apartments, villas and independent homes — planned around how you actually live, not a catalogue layout resized to your carpet area.",
     scope: [
       "Modular kitchens and wardrobes",
-      "Living, dining and bedroom joinery",
+      "Living, dining and bedroom furniture",
+      "Complete customisation to your space and style",
       "False ceiling, lighting and electricals",
       "Flooring, wall finishes and painting",
       "Loose furniture, soft furnishing and styling",
