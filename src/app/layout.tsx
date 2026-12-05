@@ -1,20 +1,5 @@
 import type { Metadata } from "next";
-import { Cormorant_Garamond, Work_Sans } from "next/font/google";
 import "@/styles.css";
-
-const cormorant = Cormorant_Garamond({
-  subsets: ["latin"],
-  weight: ["300", "400", "500", "600"],
-  variable: "--font-cormorant",
-  display: "swap",
-});
-
-const workSans = Work_Sans({
-  subsets: ["latin"],
-  weight: ["300", "400", "500"],
-  variable: "--font-work-sans",
-  display: "swap",
-});
 
 export const metadata: Metadata = {
   title: "Sumit Decor — Luxury Interior Design & Manufacturing",
@@ -41,7 +26,7 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en" className={`${cormorant.variable} ${workSans.variable}`}>
+    <html lang="en">
       <body className="antialiased">{children}</body>
     </html>
   );

@@ -19,8 +19,8 @@
  */
 
 @theme inline {
-  --font-serif: var(--font-cormorant), "Cormorant Garamond", Georgia, serif;
-  --font-sans: var(--font-work-sans), "Work Sans", ui-sans-serif, system-ui, sans-serif;
+  --font-serif: "Times New Roman", Times, serif;
+  --font-sans: "Times New Roman", Times, serif;
   --radius-sm: 0px;
   --radius-md: 0px;
   --radius-lg: 0px;
