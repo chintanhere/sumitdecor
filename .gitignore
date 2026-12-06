@@ -34,3 +34,7 @@ out
 *.njsproj
 *.sln
 *.sw?
+
+# local-only
+/sd pics/
+/graphify-out/
