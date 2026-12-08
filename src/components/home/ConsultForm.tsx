@@ -54,7 +54,7 @@ export function ConsultForm() {
               <dt className="text-[10px] tracking-[0.28em] text-white/40 uppercase">
                 Studio
               </dt>
-              <dd className="mt-1">+91 98300 00000</dd>
+              <dd className="mt-1">+91 95354 01428</dd>
             </div>
             <div>
               <dt className="text-[10px] tracking-[0.28em] text-white/40 uppercase">

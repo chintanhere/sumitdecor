@@ -1,11 +1,11 @@
-export const whatsappNumber = "919830000000";
+export const whatsappNumber = "919535401428";
 
 export function waHref(text: string) {
   return `https://wa.me/${whatsappNumber}?text=${encodeURIComponent(text)}`;
 }
 
-export const phoneDisplay = "+91 98300 00000";
-export const phoneHref = "tel:+919830000000";
+export const phoneDisplay = "+91 95354 01428";
+export const phoneHref = "tel:+919535401428";
 export const email = "hello@sumitdecor.in";
 export const addressLines = [
   "9, Kalkere Main Rd, Banjara Layout",

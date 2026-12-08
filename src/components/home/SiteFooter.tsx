@@ -50,7 +50,7 @@ export function SiteFooter() {
               <p className="text-[10px] tracking-[0.28em] text-foreground uppercase">
                 Contact
               </p>
-              <p>+91 98300 00000</p>
+              <p>+91 95354 01428</p>
               <p>hello@sumitdecor.in</p>
             </div>
             <div className="space-y-3">

@@ -12,7 +12,7 @@ const enquiryTypes = [
   "Material & finish samples",
 ];
 
-const whatsappNumber = "919830000000";
+const whatsappNumber = "919535401428";
 const whatsappHref = `https://wa.me/${whatsappNumber}?text=Hi%20Sumit%20Decor%2C%20I%27d%20like%20to%20discuss%20a%20trade%20enquiry.`;
 
 const schema = z.object({
@@ -83,7 +83,7 @@ export function QuoteRequest() {
             </div>
             <div>
               <dt className="text-[10px] tracking-[0.28em] text-foreground uppercase">Trade desk</dt>
-              <dd className="mt-1">+91 98300 00000 · hello@sumitdecor.in</dd>
+              <dd className="mt-1">+91 95354 01428 · hello@sumitdecor.in</dd>
             </div>
           </dl>
         </div>

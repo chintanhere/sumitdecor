@@ -6,7 +6,7 @@ import { WhatsAppIcon } from "@/components/home/WhatsAppIcon";
 import { useGsapReveal } from "@/hooks/use-gsap-reveal";
 import { useGsapParallax } from "@/hooks/use-gsap-parallax";
 
-const whatsappNumber = "919830000000";
+const whatsappNumber = "919535401428";
 const whatsappHref = `https://wa.me/${whatsappNumber}?text=Hi%20Sumit%20Decor%2C%20I%27d%20like%20to%20discuss%20a%20project.`;
 
 export function ServicesHero() {

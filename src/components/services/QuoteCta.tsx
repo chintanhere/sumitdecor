@@ -7,7 +7,7 @@ import { WhatsAppIcon } from "@/components/home/WhatsAppIcon";
 const projectTypes = ["Residential", "Commercial", "Turnkey", "Manufacturing only"];
 const budgets = ["Under ₹10L", "₹10L – ₹35L", "₹35L – ₹1Cr", "₹1Cr +"];
 
-const whatsappNumber = "919830000000";
+const whatsappNumber = "919535401428";
 const whatsappHref = `https://wa.me/${whatsappNumber}?text=Hi%20Sumit%20Decor%2C%20I%27d%20like%20a%20quote.`;
 
 const fieldClass =
@@ -64,7 +64,7 @@ export function QuoteCta() {
           <dl className="mt-10 space-y-6 text-sm text-white/60">
             <div>
               <dt className="text-[10px] tracking-[0.28em] text-white/40 uppercase">Studio</dt>
-              <dd className="mt-1">+91 98300 00000</dd>
+              <dd className="mt-1">+91 95354 01428</dd>
             </div>
             <div>
               <dt className="text-[10px] tracking-[0.28em] text-white/40 uppercase">Email</dt>
