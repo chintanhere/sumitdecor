@@ -107,7 +107,7 @@ export function Hero() {
           data-hero-eyebrow
           className="mb-5 text-[10px] leading-[1.6] tracking-[0.28em] text-white/60 uppercase sm:mb-8 sm:text-[11px] sm:tracking-[0.35em]"
         >
-          Interior Design &amp; In-house Manufacturing
+          Architecture • Interior • IHM
         </p>
         <span
           data-hero-rule

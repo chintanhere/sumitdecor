@@ -185,7 +185,7 @@ export function SiteHeader() {
               <span aria-hidden="true" className="transition-transform duration-300 group-hover:translate-x-1.5">→</span>
             </Link>
             <p className="text-[11px] leading-relaxed tracking-[0.24em] text-white/40 uppercase">
-              Interior design &amp; in-house manufacturing
+              Architecture • Interior • IHM
             </p>
           </div>
         </div>
