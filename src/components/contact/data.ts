@@ -29,5 +29,4 @@ export const hours = [
 export const socials = [
   { label: "Instagram", href: "https://instagram.com/sumitdecor" },
   { label: "Facebook", href: "https://facebook.com/sumitdecor" },
-  { label: "YouTube", href: "https://youtube.com/@sumitdecor" },
 ];

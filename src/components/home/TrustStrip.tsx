@@ -10,12 +10,11 @@ const stats = [
 ];
 
 const clients = [
-  "MERIDIAN GROUP",
-  "ASHWIN REALTY",
-  "NORTHFIELD HOTELS",
-  "LUMEN RETAIL",
-  "VERTEX OFFICES",
-  "SAROVAR ESTATES",
+  "KUSHALS FASHION JEWELLERY",
+  "ANERA BY KUSHALS",
+  "ABHUSHAN",
+  "RAYMOND",
+  "HOLLYWOOD TOWN BANGALORE",
 ];
 
 export function TrustStrip() {

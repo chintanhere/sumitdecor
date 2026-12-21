@@ -42,9 +42,13 @@ export function SiteFooter() {
               <p className="text-[10px] tracking-[0.28em] text-foreground uppercase">
                 Studio
               </p>
-              <p>9, Kalkere Main Rd, Banjara Layout</p>
-              <p>AGARA, Horamavu Agara, Horamavu</p>
-              <p>Bengaluru, Karnataka 560113</p>
+              <p>
+                9, Kalkere Main Rd, Banjara Layout
+                <br />
+                Horamavu Agara, Horamavu
+                <br />
+                Bengaluru, Karnataka 560113
+              </p>
             </div>
             <div className="space-y-3">
               <p className="text-[10px] tracking-[0.28em] text-foreground uppercase">
