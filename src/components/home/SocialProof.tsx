@@ -6,22 +6,19 @@ const testimonials = [
   {
     quote:
       "They handled design, manufacturing and site work as one contract. Our flagship opened four days ahead of schedule.",
-    name: "Anirban Sen",
-    role: "Head of Retail, Lumen Retail",
+    name: "Abhushan",
     type: "B2B",
   },
   {
     quote:
       "The 3D walkthrough matched the finished apartment almost exactly. No surprises, no cost creep.",
-    name: "Radhika Mehra",
-    role: "Homeowner, Alipore",
+    name: "Villa Owner",
     type: "B2C",
   },
   {
     quote:
       "Fit-outs across three floors with zero disruption to working teams. Documentation was immaculate.",
-    name: "Joseph Varghese",
-    role: "Facilities Director, Vertex Offices",
+    name: "Anera by Kushals",
     type: "B2B",
   },
 ];
@@ -58,7 +55,7 @@ export function SocialProof() {
               “{t.quote}”
             </blockquote>
             <figcaption className="mt-auto border-t border-border pt-4 text-xs leading-[1.8] tracking-[0.16em] text-muted-foreground uppercase transition-colors group-hover:text-foreground">
-              {t.name} — {t.role}
+              {t.name}
             </figcaption>
           </figure>
         ))}
