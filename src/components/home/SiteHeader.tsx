@@ -2,6 +2,7 @@
 
 import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
+import { usePathname } from "next/navigation";
 
 const links = [
   { label: "Work", href: "/work", route: true },
@@ -13,6 +14,10 @@ const links = [
 export function SiteHeader() {
   const [open, setOpen] = useState(false);
   const headerRef = useRef<HTMLElement | null>(null);
+  const pathname = usePathname();
+
+  const isActive = (href: string) =>
+    pathname === href || pathname.startsWith(`${href}/`);
 
   useEffect(() => {
     document.body.style.overflow = open ? "hidden" : "";
@@ -88,25 +93,41 @@ export function SiteHeader() {
         </Link>
 
         <nav data-header-nav className="hidden items-center gap-10 md:flex">
-          {links.map((l) =>
-            l.route ? (
+          {links.map((l) => {
+            const active = isActive(l.href);
+            const cls = `group relative py-1 text-[11px] tracking-[0.28em] uppercase transition-colors ${
+              active ? "text-white" : "text-white/70 hover:text-white"
+            }`;
+            const underline = (
+              <span
+                aria-hidden="true"
+                className={`absolute inset-x-0 bottom-0 h-px origin-left bg-white transition-transform duration-300 ease-out ${
+                  active ? "scale-x-100" : "scale-x-0 group-hover:scale-x-100"
+                }`}
+              />
+            );
+            return l.route ? (
               <Link
                 key={l.label}
                 href={l.href}
-                className="text-[11px] tracking-[0.28em] text-white/70 uppercase transition-colors hover:text-white"
+                aria-current={active ? "page" : undefined}
+                className={cls}
               >
                 {l.label}
+                {underline}
               </Link>
             ) : (
               <a
                 key={l.label}
                 href={l.href}
-                className="text-[11px] tracking-[0.28em] text-white/70 uppercase transition-colors hover:text-white"
+                aria-current={active ? "page" : undefined}
+                className={cls}
               >
                 {l.label}
+                {underline}
               </a>
-            ),
-          )}
+            );
+          })}
           <Link
             href="/#consult"
             className="group inline-flex items-center gap-3 bg-accent px-5 py-3 text-[11px] tracking-[0.28em] text-white uppercase transition-all duration-300 hover:gap-5 hover:opacity-90"
@@ -147,29 +168,44 @@ export function SiteHeader() {
         <div className="flex h-full flex-col justify-between px-6 pt-28 pb-10">
           <nav className="flex flex-col">
             {links.map((l, i) => {
-              const cls = `border-b border-white/12 py-5 font-serif text-3xl text-white transition-all duration-500 ${
-                open ? "translate-y-0 opacity-100" : "translate-y-3 opacity-0"
-              }`;
+              const active = isActive(l.href);
+              const cls = `group flex items-center justify-between border-b py-5 font-serif text-3xl transition-all duration-500 ${
+                active
+                  ? "border-white text-white"
+                  : "border-white/12 text-white/70 hover:border-white/50 hover:text-white"
+              } ${open ? "translate-y-0 opacity-100" : "translate-y-3 opacity-0"}`;
               const style = { transitionDelay: open ? `${120 + i * 60}ms` : "0ms" };
+              const indicator = (
+                <span
+                  aria-hidden="true"
+                  className={`h-px bg-white transition-all duration-300 ${
+                    active ? "w-8" : "w-0 group-hover:w-8"
+                  }`}
+                />
+              );
               return l.route ? (
                 <Link
                   key={l.label}
                   href={l.href}
+                  aria-current={active ? "page" : undefined}
                   onClick={() => setOpen(false)}
                   style={style}
                   className={cls}
                 >
-                  {l.label}
+                  <span>{l.label}</span>
+                  {indicator}
                 </Link>
               ) : (
                 <a
                   key={l.label}
                   href={l.href}
+                  aria-current={active ? "page" : undefined}
                   onClick={() => setOpen(false)}
                   style={style}
                   className={cls}
                 >
-                  {l.label}
+                  <span>{l.label}</span>
+                  {indicator}
                 </a>
               );
             })}
