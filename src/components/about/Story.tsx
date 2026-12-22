@@ -51,7 +51,7 @@ export function Story() {
             </p>
           </div>
           <div className="mt-10 border-t border-border pt-6">
-            <p className="font-serif text-xl text-foreground">Sumit</p>
+            <p className="font-serif text-xl text-foreground">Ghanshyam Sharma</p>
             <p className="mt-1 text-[10px] tracking-[0.28em] text-muted-foreground uppercase">
               Founder &amp; Principal Designer
             </p>

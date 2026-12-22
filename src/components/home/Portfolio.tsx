@@ -6,40 +6,40 @@ import { getImageSrc } from "@/lib/utils";
 import p1 from "@/assets/project-1.jpg";
 import p2 from "@/assets/project-2.jpg";
 import p3 from "@/assets/project-3.jpg";
-import p4 from "@/assets/project-4.jpg";
+import p4 from "@/assets/prestige-apartments.jpg";
 
 const projects = [
   {
     img: p1,
     w: 1200,
     h: 1500,
-    name: "Residence No. 14",
+    name: "Penthouse",
     category: "Private Residence",
-    place: "Alipore, Kolkata",
+    place: "Mahadevpura, Bengaluru",
   },
   {
     img: p2,
     w: 1400,
     h: 1000,
-    name: "Stone & Light Flagship",
+    name: "Kushals",
     category: "Retail",
-    place: "Park Street",
+    place: "Banjara Hills, Hyderabad",
   },
   {
     img: p3,
     w: 1400,
     h: 1000,
-    name: "Meridian Corporate HQ",
+    name: "Real Estate HQ",
     category: "Workplace",
-    place: "Salt Lake Sector V",
+    place: "Yelahanka, Bengaluru",
   },
   {
     img: p4,
-    w: 1200,
-    h: 1500,
-    name: "Suite Series 07",
-    category: "Hospitality",
-    place: "New Town",
+    w: 1107,
+    h: 1333,
+    name: "Prestige Apartments",
+    category: "Residential",
+    place: "Hebbal, Bengaluru",
   },
 ];
 

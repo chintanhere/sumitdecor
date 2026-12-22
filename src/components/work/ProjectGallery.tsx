@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { Section, SectionHeader, bodyClass } from "@/components/home/section";
+import { Section, SectionHeader } from "@/components/home/section";
 import { projects, type Project } from "@/components/work/data";
 import { getImageSrc } from "@/lib/utils";
 
@@ -41,9 +41,8 @@ function Card({
         </span>
       </div>
       <span className="mt-2 block h-px w-0 bg-accent transition-all duration-500 group-hover:w-16" />
-      <p className={`${bodyClass} mt-3 text-muted-foreground`}>{project.short}</p>
-      <p className="mt-3 text-[11px] tracking-[0.16em] text-muted-foreground uppercase">
-        {project.space}
+      <p className="mt-2 text-[11px] tracking-[0.16em] text-muted-foreground uppercase">
+        {project.place}
       </p>
     </button>
   );
@@ -89,17 +88,11 @@ function Detail({ project, onClose }: { project: Project; onClose: () => void })
             className="max-h-[60vh] w-full object-cover"
           />
         </div>
-        <div className="mt-8 grid gap-6 border-t border-white/15 pt-8 text-white md:grid-cols-12 md:gap-12">
-          <div className="md:col-span-5">
-            <h3 className="font-serif text-3xl sm:text-4xl">{project.name}</h3>
-            <p className="mt-3 text-[11px] tracking-[0.2em] text-white/50 uppercase">
-              {project.space}
-            </p>
-            <p className="mt-1 text-[11px] tracking-[0.2em] text-white/50 uppercase">
-              {project.place}
-            </p>
-          </div>
-          <p className="text-sm leading-relaxed text-white/65 md:col-span-7">{project.detail}</p>
+        <div className="mt-8 border-t border-white/15 pt-8 text-white">
+          <h3 className="font-serif text-3xl sm:text-4xl">{project.name}</h3>
+          <p className="mt-2 text-[11px] tracking-[0.2em] text-white/50 uppercase">
+            {project.place}
+          </p>
         </div>
       </div>
     </div>
@@ -120,7 +113,6 @@ export function ProjectGallery() {
             delivered end to end.
           </>
         }
-        intro="Tap any project to read how it was made."
       />
 
       <div className="grid gap-10 sm:grid-cols-2 sm:gap-x-8 sm:gap-y-16 lg:grid-cols-3">
